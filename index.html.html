@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Алины ♡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:14px;
+ display:grid;place-items:center;overflow-x:hidden;
+ background:linear-gradient(145deg,#f9e5e9,#f4dce8,#eee5f4);
+ font-family:"Trebuchet MS",Arial,sans-serif;color:#80616a
+}
+.card{
+ width:min(520px,100%);min-height: min(850px,calc(100vh - 28px));
+ padding:25px 24px 20px;position:relative;overflow:hidden;
+ display:flex;flex-direction:column;
+ border:1px solid white;border-radius:32px;
+ background:#fffafaed;
+ box-shadow:0 22px 65px #a77a8b30
+}
+.card:before{
+ content:"";position:absolute;inset:9px;
+ border:1px solid #f1dce1;border-radius:25px;pointer-events:none
+}
+.top{display:flex;justify-content:space-between;font-size:12px;
+ letter-spacing:.14em;text-transform:uppercase;color:#bd8996}
+.progress{height:5px;background:#f3e4e8;border-radius:8px;margin:17px 0;overflow:hidden}
+.progress span{display:block;height:100%;width:14.28%;
+ background:linear-gradient(90deg,#efa6b7,#d7b6e5);transition:width .5s}
+.slides{display:grid;flex:1}
+.slide{
+ grid-area:1/1;display:flex;flex-direction:column;align-items:center;
+ text-align:center;opacity:0;transform:translateY(14px);
+ pointer-events:none;transition:opacity .45s,transform .45s;padding:5px 4px
+}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.art{width:100%;height:330px;display:grid;place-items:center;position:relative}
+.art svg{width:min(100%,360px);height:100%;overflow:visible}
+h2{font:600 clamp(23px,5vw,29px)/1.3 Georgia,serif;color:#9c6978;margin:8px 0 14px}
+.sub{font-size:16px;line-height:1.75;max-width:420px;margin:0 auto 15px;color:#896d74}
+.pun{font:italic 22px Georgia;color:#d47e91;margin:0 0 16px}
+.final{font-size:15px;line-height:1.8;max-width:420px}
+.final strong{color:#cf748a}
+.actions{margin-top:auto;padding-top:12px}
+button{border:0;border-radius:30px;padding:14px 34px;
+ background:linear-gradient(135deg,#eea5b4,#d6b7e6);color:white;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ box-shadow:0 8px 20px #d28ba147;transition:.2s}
+button:hover{transform:translateY(-2px)}
+button.secondary{background:white;border:1px solid #efd6dd;color:#b77e8b;box-shadow:none}
+.num{font-size:11px;color:#c39aa3;letter-spacing:.15em;margin-top:12px}
+
+/* Стили котиков */
+.cat-group { transform-box: fill-box; transform-origin: bottom center; animation: bob 3.5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.outline{stroke:#827875;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.gray{fill:#aaa3a0}
+.white{fill:#fffdf9;stroke:#d9ceca;stroke-width:4;stroke-linejoin:round}
+.earpink{fill:#efb0b5;stroke:#827875;stroke-width:3;stroke-linejoin:round}
+.eye{fill:#77764a;stroke:#5f5e3d;stroke-width:1}
+.eye-shine{fill:white}
+.blush{fill:#ee9eaa;opacity:.72}
+.mouth{fill:none;stroke:#80666a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ground{fill:#f1d5df}
+.sparkle-anim{animation:shine 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes shine{50%{opacity:.45;transform:scale(.75)}}
+
+/* Сердце */
+.heart-circle{position:absolute;top:15px;left:50%;transform:translateX(-50%);
+ width:126px;height:126px;border:1px solid #e8a9b8;border-radius:50%;
+ display:grid;place-items:center;box-shadow:0 0 0 9px #fff7,0 0 30px #e9a1b733; z-index: 10;}
+.heart-circle:before,.heart-circle:after{
+ content:"";position:absolute;inset:-10px;border:1px solid #e8a9b855;
+ border-radius:50%;animation:ring 3s infinite}
+.heart-circle:after{animation-delay:1.5s}
+.heart{font-size:60px;color:#e87991;filter:drop-shadow(0 5px 10px #dc6f8b55);animation:pulse 1.15s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}14%{transform:scale(1.17)}28%{transform:scale(.98)}42%{transform:scale(1.12)}58%{transform:scale(1)}}
+@keyframes ring{to{transform:scale(1.4);opacity:0}}
+
+/* Сердечки на фоне */
+.float{position:fixed;bottom:-30px;color:#d98da1;animation:floatUp linear infinite;opacity:0;pointer-events:none}
+@keyframes floatUp{15%{opacity:.6}to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+@media(max-width:480px){
+ .card{min-height:calc(100vh - 20px);padding:20px 17px}
+ .art{height:300px}
+ .sub{font-size:15px}
+ .final{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<main class="card">
+ <div class="top"><span>маленькое послание</span><span>♡</span></div>
+ <div class="progress"><span id="bar"></span></div>
+
+<div class="slides">
+
+<!-- 1 -->
+<section class="slide active" id="s1">
+ <div class="art">
+  <svg viewBox="-150 -150 300 300">
+   <g class="cat-group" transform="translate(0, 10)">
+    <g transform="scale(0.9)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="gray outline" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path class="earpink" d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22 M0 22 Q-1 30 -6 30 M0 22 Q1 30 6 30" class="mouth"/>
+    </g>
+   </g>
+   <path d="M90 -50 C80 -65 65 -55 72 -40 C78 -30 90 -20 90 -20 S102 -30 108 -40 C115 -55 100 -65 90 -50Z" fill="#e98298" class="sparkle-anim"/>
+   <path d="M-100 -20l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" class="sparkle-anim" fill="#fff" stroke="#e6adbd" stroke-width="2"/>
+  </svg>
+ </div>
+ <h2>Алина, привет 👋</h2>
+ <p class="sub">У меня есть кое-что важное. Нажимай «Далее» — и узнаешь.</p>
+ <div class="actions"><button onclick="go(2)">Далее →</button></div>
+ <div class="num">01 / 07</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+ <div class="art">
+  <div class="heart-circle"><span class="heart">♥</span></div>
+  <svg viewBox="-150 -150 300 300">
+   <g class="cat-group" transform="translate(0, 50)">
+    <g transform="scale(0.85)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22 M0 22 Q-1 30 -6 30 M0 22 Q1 30 6 30" class="mouth"/>
+    </g>
+   </g>
+   <path d="M-90 -30l5 9 10 4-10 4-5 9-5-9-10-4 10-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+   <path d="M90 -50l5 9 10 4-10 4-5 9-5-9-10-4 10-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+  </svg>
+ </div>
+ <h2>Ты — самое дорогое, что у меня есть на этой планете 🌍</h2>
+ <p class="sub">Серьёзно. Из всего, что существует на Земле, ты для меня — самое ценное.</p>
+ <div class="actions"><button onclick="go(3)">Далее →</button></div>
+ <div class="num">02 / 07</div>
+</section>
+
+<!-- 3: ПУНЬК (Девочка смущается, Желтый крестик на носу) -->
+<section class="slide" id="s3">
+ <div class="art">
+  <svg viewBox="-150 -150 300 300">
+   <!-- Девочка (белая) смущается -->
+   <g class="cat-group" transform="translate(0, 10)">
+    <g transform="scale(0.95)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      
+      <path d="M-28 12 Q-20 2 -12 12 M12 12 Q20 2 28 12" stroke="#77764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      
+      <ellipse class="blush" cx="-32" cy="22" rx="10" ry="7" fill="#ff7b93" opacity="0.85"/>
+      <ellipse class="blush" cx="32" cy="22" rx="10" ry="7" fill="#ff7b93" opacity="0.85"/>
+      
+      <path d="M-6 22 Q0 28 6 22" class="mouth"/>
+      
+      <!-- Лапка -->
+      <ellipse cx="0" cy="22" rx="6" ry="4" fill="#fffdf9" stroke="#d9ceca" stroke-width="2"/>
+      
+      <!-- ЖЕЛТЫЙ КРЕСТИК ПРЯМО НА НОСУ -->
+      <path d="M-6 16 L6 28 M6 16 L-6 28" stroke="#ffcc00" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+   </g>
+   <text x="0" y="-85" text-anchor="middle" fill="#d98799" font-size="28" font-family="Georgia" font-weight="bold">пуньк!</text>
+   
+   <path d="M110 -50l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+   <path d="M-100 -30l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+  </svg>
+ </div>
+ <h2>У тебя самый прекрасный носик 😌</h2>
+ <p class="pun">И я его делаю ПУНЬК 👆</p>
+ <div class="actions"><button onclick="go(4)">Далее →</button></div>
+ <div class="num">03 / 07</div>
+</section>
+
+<!-- 4: Всё необычно -->
+<section class="slide" id="s4">
+ <div class="art">
+  <svg viewBox="-150 -150 300 300">
+   <g class="cat-group" transform="translate(-40, 20)">
+    <g transform="scale(0.7)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="gray outline" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path class="earpink" d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z"/>
+      <path d="M-30 10 Q-20 2 -10 10 M10 10 Q20 2 30 10" stroke="#77764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <g class="cat-group" transform="translate(45, 60)">
+    <g transform="scale(0.55)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      <path d="M-30 10 Q-20 2 -10 10 M10 10 Q20 2 30 10" stroke="#77764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <path d="M-5 -90l5 10 10 4-10 4-5 10-5-10-10-4 10-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+   <path d="M110 -40l5 10 10 4-10 4-5 10-5-10-10-4 10-4z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+  </svg>
+ </div>
+ <h2>Всё в тебе необычно ✨</h2>
+ <p class="sub">Даже когда ты злишься, ты для меня хомяк.</p>
+ <div class="actions"><button onclick="go(5)">Далее →</button></div>
+ <div class="num">04 / 07</div>
+</section>
+
+<!-- 5: Глаза и душа (СТРОГО РЯДОМ) -->
+<section class="slide" id="s5">
+ <div class="art">
+  <svg viewBox="-150 -150 300 300">
+   <!-- Мальчик (слева) -->
+   <g class="cat-group" transform="translate(-35, 30)">
+    <g transform="scale(0.65)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="gray outline" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path class="earpink" d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <!-- Девочка (справа) -->
+   <g class="cat-group" transform="translate(35, 30)">
+    <g transform="scale(0.65)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <path d="M-80 -30l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" stroke="#e5b3c0" stroke-width="2" class="sparkle-anim"/>
+   <path d="M80 -30l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff" stroke="#e5b3c0" stroke-width="2" class="sparkle-anim"/>
+  </svg>
+ </div>
+ <h2>У тебя мои глаза и моя душа 👀💫</h2>
+ <p class="sub">Я смотрю в твои глаза — и вижу там себя. А в душе — отражение своей.</p>
+ <div class="actions"><button onclick="go(6)">Далее →</button></div>
+ <div class="num">05 / 07</div>
+</section>
+
+<!-- 6: Владеешь сердцем -->
+<section class="slide" id="s6">
+ <div class="art">
+  <svg viewBox="-150 -150 300 300">
+   <circle cx="0" cy="-12" r="83" fill="#f7dce5" opacity=".55"/>
+   <circle cx="0" cy="-12" r="66" fill="none" stroke="#e9b4c3" stroke-width="2" stroke-dasharray="4 7"/>
+   <path d="M0 -51 C-28 -83 -63 -51 -43 -19 C-27 6 0 26 0 26 S27 6 43 -19 C63 -51 28 -83 0 -51Z" fill="#ee9bb0" opacity=".9"/>
+   
+   <g class="cat-group" transform="translate(-45, 65)">
+    <g transform="scale(0.6)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="gray outline" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path class="earpink" d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <g class="cat-group" transform="translate(45, 65)">
+    <g transform="scale(0.6)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <path d="M-103 -67l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" class="sparkle-anim" fill="#fff" stroke="#e6adbd" stroke-width="2"/>
+   <path d="M102 -58l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" class="sparkle-anim" fill="#fff" stroke="#e6adbd" stroke-width="2"/>
+  </svg>
+ </div>
+ <h2>Ты владеешь моей душой и сердцем 💖</h2>
+ <p class="sub">Они давно уже не мои — они твои. Полностью и без остатка.</p>
+ <div class="actions"><button onclick="go(7)">Далее →</button></div>
+ <div class="num">06 / 07</div>
+</section>
+
+<!-- 7: Финал (СТРОГО РЯДОМ) -->
+<section class="slide" id="s7">
+ <div class="art" style="height:270px">
+  <svg viewBox="-150 -150 300 300">
+   <!-- Мальчик (слева) -->
+   <g class="cat-group" transform="translate(-35, 30)">
+    <g transform="scale(0.7)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="gray outline" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path class="earpink" d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <!-- Девочка (справа) -->
+   <g class="cat-group" transform="translate(35, 30)">
+    <g transform="scale(0.7)">
+      <ellipse cx="0" cy="90" rx="60" ry="8" class="ground"/>
+      <path class="white" d="M-50 30 Q-60 0 -45 -25 L-40 -60 L-15 -40 Q0 -45 15 -40 L40 -60 L45 -25 Q60 0 50 30 Q45 70 0 70 Q-45 70 -50 30Z"/>
+      <path d="M-40 -40 L-38 -55 L-25 -45Z M25 -45 L38 -55 L40 -40Z" fill="#f3c6c7" stroke="#d9ceca" stroke-width="2"/>
+      <ellipse class="eye" cx="-20" cy="10" rx="5" ry="8"/>
+      <ellipse class="eye" cx="20" cy="10" rx="5" ry="8"/>
+      <circle class="eye-shine" cx="-21" cy="7" r="2"/>
+      <circle class="eye-shine" cx="19" cy="7" r="2"/>
+      <ellipse class="blush" cx="-30" cy="22" rx="8" ry="5"/>
+      <ellipse class="blush" cx="30" cy="22" rx="8" ry="5"/>
+      <path d="M-4 22 Q0 26 4 22" class="mouth"/>
+    </g>
+   </g>
+   <path d="M0 -95 C-15 -114 -38 -97 -27 -79 C-19 -66 0 -53 0 -53 S19 -66 27 -79 C38 -97 15 -114 0 -95Z" fill="#e98298" class="sparkle-anim"/>
+   <path d="M-110 -30l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+   <path d="M110 -30l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff" stroke="#e6adbd" stroke-width="2" class="sparkle-anim"/>
+  </svg>
+ </div>
+ <h2>Алина 💫</h2>
+ <p class="sub final">
+ Ты — <strong>самое дорогое</strong>, что у меня есть в этой вселенной.
+ <br><br>
+ Выздоравливай, булка. 🙏
+ <br><br>
+ У тебя самый прекрасный носик, который я делаю <strong>ПУНЬК</strong> 👆
+ <br><br>
+ Всё в тебе необычно. У тебя мои глаза и моя душа.
+ <br><br>
+ Знай, что я очень рад, что ты — <strong>моя женщина</strong>.
+ И ты особенная. И ты владеешь моей душой и сердцем. 💖
+ </p>
+ <div class="actions"><button class="secondary" onclick="go(1)">Начать заново ↻</button></div>
+ <div class="num">07 / 07</div>
+</section>
+
+</div>
+</main>
+
+<script>
+function go(n){
+ document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ document.getElementById("bar").style.width=(n/7*100)+"%";
+}
+
+for(let i=0;i<18;i++){
+ const h=document.createElement("span");
+ h.className="float";
+ h.textContent=i%2?"♡":"♥";
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=12+Math.random()*18+"px";
+ h.style.animationDuration=9+Math.random()*12+"s";
+ h.style.animationDelay=-Math.random()*18+"s";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
